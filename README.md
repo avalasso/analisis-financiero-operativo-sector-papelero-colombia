@@ -63,3 +63,26 @@ El mayor desafío técnico inicial fue la **desnormalización de los datos de or
          └── 5. Estandarización de Tipos de Datos (NIT como Text, Valores como Float/Int)
          │
 [ CSVs Verticales Estandarizados (nit, anio, indicador) ]
+
+
+                       ┌─────────────────────────┐
+                       │        EMPRESAS         │ (Tabla Dimensión)
+                       ├─────────────────────────┤
+                       │ PK  nit                 │
+                       │     razon_social        │
+                       │     estado              │
+                       └────────────┬────────────┘
+                                    │
+           ┌────────────────────────┼────────────────────────┬────────────────────────┐
+           │ (1:N)                  │ (1:N)                  │ (1:N)                  │ (1:N)
+           ▼                        ▼                        ▼                        ▼
+┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐
+│  ESCALA_CRECIMIENTO  │ │ EFI_LIQUIDEZ         │ │   RIESGO_SOLVENCIA   │ │   COMERCIO_EXTERIOR  │
+├──────────────────────┤ ├──────────────────────┤ ├──────────────────────┤ ├──────────────────────┤
+│ PK,FK1 nit           │ │ PK,FK1 nit           │ │ PK,FK1 nit           │ │ PK,FK1 nit           │
+│ PK     anio          │ │ PK     anio          │ │ PK     anio          │ │ PK     anio          │
+│        ventas        │ │        ciclo_op      │ │        cap_trabajo   │ │        exp_fob_usd    │
+│        crec_ventas   │ │        rot_cartera    │ │        endeudamiento │ │        imp_cif_usd    │
+│        margen_ebitda │ │        rot_inventario│ │        z_score       │ └──────────────────────┘
+│        rent_operativa│ │        rot_proveedor │ └──────────────────────┘
+└──────────────────────┘ └──────────────────────┘
