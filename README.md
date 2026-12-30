@@ -64,13 +64,15 @@ El mayor desafío técnico inicial fue la **desnormalización de los datos de or
          │
 [ CSVs Verticales Estandarizados (nit, anio, indicador) ]
 
+## (🐬) Modelo de Datos Relacional (MySQL)
+Se diseñó una arquitectura centrada en la entidad de negocio Empresa, estructurando 1 Tabla (empresa) donde esta información general de cada empresa y 4 Tablas consolidadas divididas por pilares analíticos:
 
                        ┌─────────────────────────┐
-                       │        EMPRESAS         │ (Tabla Dimensión)
+                       │        EMPRESAS         │ (Tabla Empresa)
                        ├─────────────────────────┤
                        │ PK  nit                 │
                        │     razon_social        │
-                       │     estado              │
+                       │     otros atributos     │
                        └────────────┬────────────┘
                                     │
            ┌────────────────────────┼────────────────────────┬────────────────────────┐
@@ -81,8 +83,8 @@ El mayor desafío técnico inicial fue la **desnormalización de los datos de or
 ├──────────────────────┤ ├──────────────────────┤ ├──────────────────────┤ ├──────────────────────┤
 │ PK,FK1 nit           │ │ PK,FK1 nit           │ │ PK,FK1 nit           │ │ PK,FK1 nit           │
 │ PK     anio          │ │ PK     anio          │ │ PK     anio          │ │ PK     anio          │
-│        ventas        │ │        ciclo_op      │ │        cap_trabajo   │ │        exp_fob_usd    │
-│        crec_ventas   │ │        rot_cartera    │ │        endeudamiento │ │        imp_cif_usd    │
+│        ventas        │ │        ciclo_op      │ │        cap_trabajo   │ │        exp_fob_usd   │
+│        crec_ventas   │ │        rot_cartera   │ │        endeudamiento │ │        imp_cif_usd  │
 │        margen_ebitda │ │        rot_inventario│ │        z_score       │ └──────────────────────┘
 │        rent_operativa│ │        rot_proveedor │ └──────────────────────┘
 └──────────────────────┘ └──────────────────────┘
