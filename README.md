@@ -87,7 +87,7 @@ Se diseñó una arquitectura centrada en la entidad de negocio razon social, est
 │ PK,FK1 nit           │ │ PK,FK1 nit           │ │ PK,FK1 nit           │ │ PK,FK1 nit           │
 │ PK     anio          │ │ PK     anio          │ │ PK     anio          │ │ PK     anio          │
 │        ventas        │ │        ciclo_op      │ │        cap_trabajo   │ │        exp_fob_usd   │
-│        crec_ventas   │ │        rot_cartera   │ │        endeudamiento │ │        imp_cif_usd  │
+│        crec_ventas   │ │        rot_cartera   │ │        endeudamiento │ │        imp_cif_usd   │
 │        margen_ebitda │ │        rot_inventario│ │        z_score       │ └──────────────────────┘
 │        rent_operativa│ │        rot_proveedor │ └──────────────────────┘
 └──────────────────────┘ └──────────────────────┘
