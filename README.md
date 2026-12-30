@@ -53,7 +53,7 @@ El resultado de este proyecto proporciona insumos cuantitativos directamente acc
 
 El mayor desafío técnico inicial fue la **desnormalización de los datos de origen**. Los estados financieros e indicadores venían en archivos independientes con estructura horizontal (*wide format*), mezclando variables de ranking con años en columnas dinámicas.
 
-
+```text
 [ Archivos XLS Horizontales ] 
          │
          ├── 1. Promoción de Encabezados
