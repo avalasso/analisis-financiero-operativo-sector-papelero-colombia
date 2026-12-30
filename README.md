@@ -6,10 +6,7 @@ Análisis financiero y operativo del sector papelero colombiano mediante ETL con
 <!-- ========================================== -->
 # 📊 Análisis Estratégico y Financiero del Sector Pulpa y Papel en Colombia (2014 - 2025)
 
-> **Contexto de Industria:** La industria del papel y cartón en Colombia es un motor clave para el empaque, la logística y la sostenibilidad. Sin embargo, enfrenta desafíos macroeconómicos complejos: alta volatilidad en precios de insumos, presiones en cadenas de suministro globales, transiciones hacia fibras recicladas/sostenibles y fluctuaciones en la demanda nacional.
-
-### 🚨 Planteamiento del Problema
-Los datos financieros y operativos del sector se encontraban desestructurados en archivos independientes y con formatos horizontales (*wide data*), lo que impedía una visión holística de la salud financiera de las empresas. Para evaluar la resiliencia del sector y mitigar riesgos crediticios u operativos, se requiere transformar este volumen de información en un **Modelo de Datos Relacional en MySQL** que responda a preguntas estratégicas de negocio.
+> **Contexto de Industria:** La industria de pulpa y papel en Colombia es un motor clave para los sectores de empaque y la industria grafica. Sin embargo, enfrenta desafíos macroeconómicos complejos: alta volatilidad en precios de insumos, presiones en cadenas de suministro globales, transiciones hacia fibras recicladas/sostenibles y fluctuaciones en la demanda nacional.
 
 ---
 
@@ -51,3 +48,18 @@ El resultado de este proyecto proporciona insumos cuantitativos directamente acc
 | **Proveedores de Insumos / B2B** | Establecimiento de cupos de crédito comerciales basados en los días de rotación de cartera y capital de trabajo. |
 | **Inversionistas y Directivos** | Identificación de oportunidades de adquisición o alianzas estratégicas en empresas con alta eficiencia operativa. |
 | **Gremios del Sector (ANDI)** | Monitoreo macroeconómico del desempeño de la industria y formulación de políticas de fomento. |
+
+## ⚙️ Arquitectura ETL & Transformación de Datos (Power Query)
+
+El mayor desafío técnico inicial fue la **desnormalización de los datos de origen**. Los estados financieros e indicadores venían en archivos independientes con estructura horizontal (*wide format*), mezclando variables de ranking con años en columnas dinámicas.
+
+```text
+[ Archivos XLS Horizontales ] 
+         │
+         ├── 1. Promoción de Encabezados
+         ├── 2. Filtrado y Eliminación de Columnas de Ranking (R2025, R2024...)
+         ├── 3. Selección de Identificadores (NIT, Razón Social)
+         ├── 4. Anulación de Dinamización ("Unpivot Other Columns")
+         └── 5. Estandarización de Tipos de Datos (NIT como Text, Valores como Float/Int)
+         │
+[ CSVs Verticales Estandarizados (nit, anio, indicador) ]
