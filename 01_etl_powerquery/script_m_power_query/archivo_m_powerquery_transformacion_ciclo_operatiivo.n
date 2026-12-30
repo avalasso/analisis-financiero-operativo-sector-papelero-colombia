@@ -1,0 +1,12 @@
+let
+    Origen = Excel.Workbook(File.Contents("C:\Users\Abraham Valencia\OneDrive - Carvajal S.A\Escritorio\SQL\Primer_Proyecto_SQL\Eficiencia_Liquidez\Ciclo_Operativo.xls"), null, true),
+    Ciclo_Operativo1 = Origen{[Name="Ciclo_Operativo"]}[Data],
+    #"Tipo cambiado" = Table.TransformColumnTypes(Ciclo_Operativo1,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type number}, {"Column5", type text}, {"Column6", type number}, {"Column7", type text}, {"Column8", type number}, {"Column9", type text}, {"Column10", type number}, {"Column11", type text}, {"Column12", type number}, {"Column13", type text}, {"Column14", type number}, {"Column15", type text}, {"Column16", type number}, {"Column17", type text}, {"Column18", type number}, {"Column19", type text}, {"Column20", type number}, {"Column21", type text}, {"Column22", type number}, {"Column23", type text}, {"Column24", type number}, {"Column25", type text}, {"Column26", type number}}),
+    #"Encabezados promovidos" = Table.PromoteHeaders(#"Tipo cambiado", [PromoteAllScalars=true]),
+    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"NIT", Int64.Type}, {"RazonSocial", type text}, {"R2025", Int64.Type}, {"2025", type number}, {"R2024", Int64.Type}, {"2024", type number}, {"R2023", Int64.Type}, {"2023", type number}, {"R2022", Int64.Type}, {"2022", type number}, {"R2021", Int64.Type}, {"2021", type number}, {"R2020", Int64.Type}, {"2020", type number}, {"R2019", Int64.Type}, {"2019", type number}, {"R2018", Int64.Type}, {"2018", type number}, {"R2017", Int64.Type}, {"2017", type number}, {"R2016", Int64.Type}, {"2016", type number}, {"R2015", Int64.Type}, {"2015", type number}, {"R2014", Int64.Type}, {"2014", type number}}),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado1",{"R2025", "R2024", "R2023", "R2022", "R2021", "R2020", "R2019", "R2018", "R2017", "R2016", "R2015", "R2014"}),
+    #"Otras columnas con anulación de dinamización" = Table.UnpivotOtherColumns(#"Columnas quitadas", {"NIT", "RazonSocial"}, "Atributo", "Valor"),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas con anulación de dinamización",{{"Atributo", "Anio"}, {"Valor", "Ciclo_Operativo"}}),
+    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Anio", Int64.Type}, {"Ciclo_Operativo", type number}})
+in
+    #"Tipo cambiado2"
