@@ -53,7 +53,7 @@ El resultado de este proyecto proporciona insumos cuantitativos directamente acc
 
 El mayor desafío técnico inicial fue la **desnormalización de los datos de origen**. Los estados financieros e indicadores venían en archivos independientes con estructura horizontal (*wide format*), mezclando variables de ranking con años en columnas dinámicas.
 
-```text
+
 [ Archivos XLS Horizontales ] 
          │
          ├── 1. Promoción de Encabezados
@@ -63,12 +63,12 @@ El mayor desafío técnico inicial fue la **desnormalización de los datos de or
          └── 5. Estandarización de Tipos de Datos (NIT como Text, Valores como Float/Int)
          │
 [ CSVs Verticales Estandarizados (nit, anio, indicador) ]
-´´´
+
 
 ##🐬 Modelo de Datos Relacional (MySQL)
 Se diseñó una arquitectura centrada en la entidad de negocio Empresa, estructurando 1 Tabla (empresa) donde esta información general de cada empresa y 4 Tablas consolidadas divididas por pilares analíticos:
 
-```text
+
 
                        ┌─────────────────────────┐
                        │        EMPRESAS         │ (Tabla Empresa)
@@ -91,4 +91,4 @@ Se diseñó una arquitectura centrada en la entidad de negocio Empresa, estructu
 │        margen_ebitda │ │        rot_inventario│ │        z_score       │ └──────────────────────┘
 │        rent_operativa│ │        rot_proveedor │ └──────────────────────┘
 └──────────────────────┘ └──────────────────────┘
-´´´
+
