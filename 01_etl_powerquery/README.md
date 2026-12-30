@@ -6,15 +6,15 @@ Este módulo documenta el flujo de trabajo de Extracción, Transformación y Car
 
 ## 📌 1. Origen y Declaración de los Datos
 
-* **Fuente de Información:** Datos financieros, comerciales y de gestión operacional pertenecientes a empresas del sector de **Pulpa, Papel y Cartón en Colombia** (período 2023 - 2025).
-* **Origen de los Reportes:** Los datos crudos provienen de estados financieros públicos y reportes de desempeño sectorial (Superintendencia de Sociedades / informes de la ANDI / bases de inteligencia comercial sectorial).
-* **Estado Original:** Archivos independientes en formato Excel (`.xlsx`) estructurados de manera **horizontal (*wide data*)**, donde cada año y cada ranking de desempeño se presentaban como columnas independientes, generando redundancia e imposibilitando la ejecución de consultas analíticas directas en SQL.
+* **Fuente de Información:** Datos financieros, comerciales y de gestión operacional pertenecientes a empresas del sector de **Pulpa, Papel y Cartón en Colombia** (período 2014 - 2025).
+* **Origen de los Reportes:** Los datos crudos provienen de estados financieros públicos y reportes de desempeño sectorial (Superintendencia de Sociedades a traves de la plataforma GESTOR comercial y de credito.
+* **Estado Original:** Archivos independientes en formato Excel (`.xls`) estructurados de manera **horizontal (*wide data*)**, donde cada año y cada ranking de desempeño se presentaban como columnas independientes, generando redundancia e imposibilitando la ejecución de consultas analíticas directas en SQL.
 
 ---
 
 ## 📸 2. Evidencia Visual del Proceso (Caso de Estudio)
 
-Para ilustrar el proceso sin saturar la documentación, tomamos como **caso de estudio** la transformación de la tabla de datos de **Indicadores Financieros / Comerciales**.
+Para ilustrar el proceso sin saturar la documentación, tomamos como **caso de estudio** la transformación de la tabla de datos de **Ciclo_Operativo**.
 
 ### 🔴 Antes: Formato Horizontal (*Wide Format*)
 En el archivo de Excel original, los datos contenían encabezados desalineados, columnas auxiliares de posiciones en ranking (`R2025`, `R2024`, `R2023`) y los años distribuidos en columnas contiguas:
